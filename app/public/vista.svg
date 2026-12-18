@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 440 200">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#8495ca"/><stop offset=".7" stop-color="#ffd1aa"/></linearGradient><path id="f" d="M-10 0 0-39 10 0Z"/></defs>
+<path fill="url(#s)" d="M0 0H440V200H0Z"/><circle cx="342" cy="87" r="42" fill="#fff3c2"/>
+<path fill="#fff" opacity=".5" d="M84 61q10-8 27-7 13-27 38-3 27-1 40 10ZM286 96q9-8 20-7 18-24 33-3 20-4 42 10Z"/>
+<path fill="#ac819b" d="M0 106 94 88 160 127 208 95 232 115 254 105 329 151 419 88 448 107V200H0Z"/>
+<path fill="#736789" d="M0 128Q117 97 230 145T441 117V222H0Z"/>
+<path fill="#45476b" d="M0 140Q139 114 240 171Q327 198 440 133V200H0Z"/>
+<g fill="#45476b"><use href="#f" x="376" y="169"/><use href="#f" x="407" y="160"/><use href="#f" x="425" y="145"/><use href="#f" x="391" y="165"/></g>
+<g transform="translate(244 48)"><path fill="#b55251" d="M-7 33C-74-37 74-37 7 33Z"/><path fill="#ffdda5" d="M-4 33C-38-37 38-37 4 33Z"/><path fill="#ed8a63" d="M-2 33C-13-37 13-37 2 33Z"/><path stroke="#623444" d="M-6 33l2 8h8l2-8" fill="none"/><rect x="-5" y="40" width="10" height="7" rx="2" fill="#834935"/></g>
+<path fill="none" stroke="#594968" stroke-width="2" d="M313 32q8 0 10 6 3-6 9-6m-31 15q5 0 7 4 3-4 6-4"/></svg>
+

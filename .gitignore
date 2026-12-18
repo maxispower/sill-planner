@@ -1,0 +1,21 @@
+# secrets and local config
+.env*
+.vercel
+.neon
+*.pem
+
+# installs and builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# working files from building (screenshots, logs, test scripts, old copies)
+/*.log
+/*.jpg
+/*.png
+/*.py
+/landscape.txt
+/site-before-refresh.html
+/site-original-art.js
+/src-before-*/

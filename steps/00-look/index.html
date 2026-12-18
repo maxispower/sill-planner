@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sill: Step 0 look and feel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;500;600&family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:#f2efea;color:#2d2926;font:15px/1.55 Inter,system-ui,sans-serif;padding:48px 28px 80px}
+  .wrap{max-width:1360px;margin:0 auto}
+  header h1{font:600 44px/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em}
+  header p{max-width:720px;color:#6f6660;margin-top:12px;font-size:16px}
+  h2{font:600 30px/1.2 Fraunces,Georgia,serif;margin:72px 0 6px}
+  .lede{color:#6f6660;max-width:760px;margin-bottom:22px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:4px 0 18px;color:#6f6660;font-size:14px}
+  .sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:7px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.pair>*{min-width:0}
+  @media (max-width:1180px){.pair{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:640px){body{padding:28px 14px 60px}.row2{grid-template-columns:1fr}.top{flex-direction:column}.mock{grid-template-columns:40px 1fr}.main{padding:16px 14px}}
+
+  /* ---------- app mock ---------- */
+  .mock{display:grid;grid-template-columns:54px 1fr;background:var(--bg);color:var(--ink);font-family:var(--sans);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,30,20,.35)}
+  .side{padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px;border-right:1px solid var(--line)}
+  .side i{width:22px;height:22px;border-radius:7px;background:var(--soft);display:block}
+  .side i.on{background:var(--accent)}
+  .main{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .top h3{font:400 30px/1.1 var(--serif);letter-spacing:-.01em}
+  .top p{color:var(--muted);font-size:13px;margin-top:4px}
+  .qa{background:var(--card);border-radius:999px;padding:9px 16px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .card{background:var(--card);border-radius:20px;padding:14px}
+  .scene{padding:0;overflow:hidden}
+  .scene-svg{display:block;width:100%;height:auto}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .row2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+  .habit{display:flex;flex-direction:column;gap:2px;position:relative}
+  .habit .plant{width:100%;height:76px;margin-bottom:4px}
+  .habit b{font-weight:600;font-size:13px}
+  .habit small,.lbl{color:var(--muted);font-size:12px}
+  .tick{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);opacity:.5}
+  .tick.on{background:var(--accent);border-color:var(--accent);opacity:1}
+  .tick.on:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .water{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+  .water .lbl{align-self:flex-start}.glass{width:58px;height:72px}.val{font-size:13px;font-weight:600}
+  .faces{display:flex;gap:8px;margin-top:8px}.face{width:30px;height:30px;opacity:.45}.face.on{opacity:1;transform:scale(1.18)}
+  .next ul{list-style:none;padding:0;margin-top:6px;font-size:13px}.next li{padding:4px 0;border-top:1px solid var(--line)}.next li:first-child{border:0}.next b{display:inline-block;width:46px;color:var(--accent);font-weight:600}
+
+  /* direction B: frosted glass */
+  .dir-b{background:radial-gradient(60% 50% at 15% 10%,#cfe5d7 0,transparent 70%),radial-gradient(50% 60% at 90% 90%,#e9dfcc 0,transparent 70%),var(--bg)}
+  .dir-b.night{background:radial-gradient(60% 50% at 15% 10%,#1f3a34 0,transparent 70%),radial-gradient(50% 60% at 90% 90%,#2a2440 0,transparent 70%),var(--bg)}
+  .dir-b .card,.dir-b .qa{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(20,40,30,.35)}
+  .dir-b .card{border-radius:24px}
+  /* direction A: soft paper */
+  .dir-a .card,.dir-a .qa{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 28px -16px rgba(80,50,30,.3)}
+  .dir-a.night .card,.dir-a.night .qa{box-shadow:0 12px 28px -16px rgba(0,0,0,.6)}
+  /* direction C: storybook */
+  .dir-c .card,.dir-c .qa{border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);border-radius:16px}
+  .dir-c .top h3{font-size:32px}.dir-c .habit b{font-weight:800}.dir-c .tick{border-color:var(--line);opacity:1}
+  .dir-c .side i{border:2px solid var(--line)}
+
+  /* sheets */
+  .sheet{background:#fff;border-radius:24px;padding:22px;box-shadow:0 20px 40px -28px rgba(40,30,20,.3)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs button{white-space:nowrap}
+  .tabs button{font:500 14px Inter,sans-serif;border:1px solid #ddd5cc;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+  .tabs button.on{background:#2d2926;color:#fff;border-color:#2d2926}
+  .sheet{overflow-x:auto}.stages{display:grid;grid-template-columns:90px repeat(7,minmax(0,1fr));gap:8px;align-items:end;min-width:780px}
+  .stages .plant{width:100%;height:118px}
+  .stages .h{font-size:12px;color:#8a817a;text-align:center}
+  .stages .t{font:600 18px Fraunces,serif;align-self:center}
+  .cell{border-radius:16px;padding:6px 4px 4px}
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cats div{border-radius:18px;padding:14px;text-align:center;font-size:13px}
+  .cats .cat{width:100%;height:120px}
+  .clock{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .clock figure{margin:0;border-radius:20px;overflow:hidden;background:#fff}
+  .clock figcaption{padding:10px 14px;font-size:13px;color:#6f6660}
+  .themes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media (max-width:1000px){.themes{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.clock{grid-template-columns:1fr}}
+  .theme{border-radius:20px;overflow:hidden;background:var(--bg);color:var(--ink)}
+  .theme .scene-svg{height:140px;object-fit:cover}
+  .theme .tb{padding:12px 14px 14px}
+  .theme b{font:600 18px Fraunces,serif;display:block}.theme small{color:var(--muted)}
+  .theme .btn{margin-top:10px;display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+  .pick{margin-top:72px;background:#2d2926;color:#f5ede3;border-radius:24px;padding:28px 30px}
+  .pick h2{margin:0 0 8px;color:#f5ede3}.pick p{color:#cfc4b8;max-width:820px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sill · Step 0: look and feel</h1>
+    <p>Three directions for the planner, each shown in day and night. The windowsill, plants and cat are all drawn in code, so they can grow and animate. Pick one direction (or mix: for example A's colours with C's outlines).</p>
+  </header>
+
+  <div id="dirs"></div>
+
+  <h2>Plant growth stages</h2>
+  <p class="lede">Each habit gets a plant. Streak milestones move it up a stage. A missed day makes it droop and fade a little (last column). It never dies, and one check-in perks it back up.</p>
+  <div class="sheet"><div class="tabs" id="ptabs"></div><div class="stages" id="stages"></div></div>
+
+  <h2>The cat</h2>
+  <p class="lede">The cat sleeps on the sill all day. When you finish every habit for the day, it wakes up and sits up to look at you.</p>
+  <div class="sheet"><div class="cats" id="cats"></div></div>
+
+  <h2>The window follows the clock</h2>
+  <p class="lede">The view changes with the real time: morning, golden hour, night. At night the fairy lights come on. This is what gives us the day and night reels for free.</p>
+  <div class="clock" id="clock"></div>
+
+  <h2>Five themes</h2>
+  <p class="lede">Shown here in direction A's style. Whichever direction wins, these five colour sets carry over to it.</p>
+  <div class="themes" id="themes"></div>
+
+  <div class="pick">
+    <h2>Your pick</h2>
+    <p>Reply with A, B or C (or a mix). After that, Step 1 builds the real installable app in this look: the sidebar, the Today screen and the live window.</p>
+  </div>
+</div>
+
+<script src="art.js"></script>
+<script src="palettes.js"></script>
+<script>
+const vars = (p, D) => Object.entries(p).map(([k, v]) => `--${k}:${v}`).join(";") + (D ? `;--serif:${D.serif};--sans:${D.sans}` : "");
+
+function habit(type, stage, name, streak, done, p) {
+  return `<div class="card habit">${plantSVG(type, stage, p)}<b>${name}</b><small>${streak}</small><span class="tick${done ? " on" : ""}"></span></div>`;
+}
+function mock(key, mode) {
+  const D = DIRS[key], p = { ...D[mode], outline: D.outline };
+  const day = mode === "day";
+  return `<div class="mock ${D.cls} ${mode}" style="${vars(D[mode], D)}">
+    <aside class="side">${[1, 0, 0, 0, 0, 0, 0].map((on) => `<i class="${on ? "on" : ""}"></i>`).join("")}</aside>
+    <div class="main">
+      <div class="top"><div><h3>${day ? "Good morning" : "Good evening"}, Sam</h3><p>Thursday 17 December · ${day ? "2" : "5"} of 6 habits watered</p></div><div class="qa">+ Add anything…</div></div>
+      <div class="card scene">${scene(p, day ? "morning" : "night", { awake: !day && false })}</div>
+      <div class="row">
+        ${habit("tulip", 5, "Read 20 pages", "21 day streak", true, p)}
+        ${habit("fern", 3, "Morning walk", "6 day streak", true, p)}
+        ${habit("cactus", 2, "No-spend day", "2 day streak", !day, p)}
+        <div class="card water"><div class="lbl">Water</div>${glass(day ? 0.38 : 0.75, p)}<div class="val">${day ? "3" : "6"} of 8</div></div>
+      </div>
+      <div class="row2">
+        <div class="card mood"><div class="lbl">How is today going?</div><div class="faces">${[0, 1, 2, 3, 4].map((n) => face(n, p, n === (day ? 3 : 4))).join("")}</div></div>
+        <div class="card next"><div class="lbl">Next up</div><ul>${day ? "<li><b>11:00</b>Team call</li><li><b>15:00</b>Dentist</li>" : "<li><b>21:30</b>Read before bed</li><li><b>Fri</b>Call mum</li>"}</ul></div>
+      </div>
+    </div></div>`;
+}
+
+document.getElementById("dirs").innerHTML = Object.entries(DIRS).map(([k, D]) => `
+  <h2>${D.name}</h2>
+  <p class="lede">${D.blurb}</p>
+  <div class="meta"><span>Fonts: <b>${D.fonts}</b></span>
+    <span class="sw">${["bg", "card", "accent", "pot", "leaf", "flower", "cat"].map((c) => `<i style="background:${D.day[c]}"></i>`).join("")}</span>
+    <span class="sw">${["bg", "card", "accent", "pot", "leaf", "flower", "cat"].map((c) => `<i style="background:${D.night[c]}"></i>`).join("")}</span></div>
+  <div class="pair">${mock(k, "day")}${mock(k, "night")}</div>`).join("");
+
+/* plant sheet with direction tabs */
+function drawStages(key) {
+  const D = DIRS[key], p = { ...D.day, outline: D.outline };
+  let h = `<div></div>` + STAGES.map((s) => `<div class="h">${s}</div>`).join("") + `<div class="h">Missed days</div>`;
+  for (const t of ["tulip", "fern", "cactus"]) {
+    h += `<div class="t">${t[0].toUpperCase() + t.slice(1)}</div>`;
+    for (let s = 0; s < 6; s++) h += `<div class="cell" style="background:${D.day.wall}55">${plantSVG(t, s, p)}</div>`;
+    h += `<div class="cell" style="background:${D.day.wall}55">${plantSVG(t, 4, p, true)}</div>`;
+  }
+  document.getElementById("stages").innerHTML = h;
+  document.querySelectorAll("#ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.k === key));
+}
+document.getElementById("ptabs").innerHTML = Object.entries(DIRS).map(([k, D]) => `<button data-k="${k}">${D.name}</button>`).join("");
+document.getElementById("ptabs").onclick = (e) => e.target.dataset.k && drawStages(e.target.dataset.k);
+drawStages("a");
+
+document.getElementById("cats").innerHTML = Object.entries(DIRS).flatMap(([k, D]) => [["day", false], ["night", true]].slice(0, k === "a" ? 2 : 1).map(([m, aw]) => {
+  const p = { ...D[m], outline: D.outline };
+  return `<div style="background:${D[m].wall};color:${D[m].ink}">${catSVG(p, aw)}<div>${D.name.split(".")[0]} · ${aw ? "awake (all done)" : "asleep"}</div></div>`;
+})).join("");
+
+document.getElementById("clock").innerHTML = [["morning", "Morning"], ["golden", "Golden hour"], ["night", "Night, lights on"]].map(([t, l]) =>
+  `<figure>${scene({ ...(t === "night" ? DIRS.a.night : DIRS.a.day) }, t, { plants: [["tulip", 4], ["fern", 3], ["cactus", 5], ["tulip", 1], ["fern", 2]], awake: t === "golden" })}<figcaption>${l}</figcaption></figure>`).join("");
+
+document.getElementById("themes").innerHTML = THEMES.map((T) => `<div class="theme" style="${vars(T.p)}">${scene(T.p, T.time)}<div class="tb"><b>${T.name}</b><small>${T.note}</small><br><span class="btn">Water habit</span></div></div>`).join("");
+</script>
+</body>
+</html>

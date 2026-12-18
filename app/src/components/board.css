@@ -1,0 +1,451 @@
+.scrapbook.collection-page {
+  padding: 24px clamp(14px, 3vw, 44px) 110px;
+  max-width: 1260px;
+}
+.scrapbook > header.collection-head {
+  margin-bottom: 20px;
+}
+.pin-actions,
+.board-bar,
+.board-bar > div,
+.pin-papers,
+.slide-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pin-actions button,
+.board-bar button,
+.pin-show button {
+  border-radius: 40px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.pin-actions button:first-child,
+.pin-show button {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.board-bar {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.board-bar button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.board-bar button:is(:hover, [aria-pressed="true"]) {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+[data-mat="0"] {
+  --mat: #ede2d0;
+  --letter: #6b5447;
+  --dot: #9a725349;
+}
+[data-mat="1"] {
+  --mat: #c98d60;
+  --letter: #392118;
+  --dot: #69331255;
+}
+[data-mat="2"] {
+  --mat: #30334e;
+  --letter: #fff3da;
+  --dot: #ffe8c84a;
+}
+.board-bar i {
+  background: var(--mat);
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #99776270;
+}
+.pin-mat {
+  position: relative;
+  background-color: var(--mat);
+  background-image:
+    radial-gradient(var(--dot) 1px, transparent 1.2px),
+    linear-gradient(120deg, #fff2, transparent 50%, #5b342012);
+  background-size:
+    19px 19px,
+    cover;
+  border-radius: 26px;
+  box-shadow:
+    inset 0 0 0 1px #6c431628,
+    inset 0 5px 16px #71391812;
+  isolation: isolate;
+  padding: 24px clamp(18px, 3vw, 46px);
+}
+.pin-mat[data-mat="1"] {
+  background-image:
+    radial-gradient(var(--dot) 0.7px, transparent 1px),
+    radial-gradient(#fff3 0.9px, transparent 1px),
+    radial-gradient(#84442355 0.7px, transparent 1px);
+  background-size:
+    7px 11px,
+    13px 9px,
+    5px 4px;
+}
+.idea-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: var(--letter);
+  font: italic 20px Georgia;
+  margin: 2px 0 12px;
+}
+.idea-title:before,
+.idea-title:after {
+  content: "";
+  width: 8%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+.pin-mat .pin-grid {
+  gap: 38px clamp(24px, 3vw, 46px);
+  padding: 26px 4px;
+}
+.pin-mat .saved {
+  align-items: start;
+}
+.pin-mat .samples + .saved {
+  border-top: 1px dashed var(--letter);
+  margin-top: 22px;
+  padding-top: 42px;
+}
+[data-paper="0"] {
+  --sheet: #fffdf7;
+}
+[data-paper="1"] {
+  --sheet: #ffecac;
+}
+[data-paper="2"] {
+  --sheet: #fad3d1;
+}
+[data-paper="3"] {
+  --sheet: #d4e6c7;
+}
+[data-paper="4"] {
+  --sheet: #e0d8fa;
+}
+[data-paper="5"] {
+  --sheet: #cce6f4;
+}
+.polaroid[data-paper],
+.pin-papers button,
+.slide-art {
+  background: var(--sheet);
+  color: #433530;
+}
+.polaroid[data-paper] {
+  position: relative;
+  box-shadow:
+    0 15px 17px -11px #361b1952,
+    1px 3px 5px #3b241d23;
+  border-radius: 3px;
+}
+.pin-grid .polaroid:before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 34%;
+  height: clamp(18px, 2vw, 28px);
+  top: -10px;
+  left: 33%;
+  background:
+    repeating-linear-gradient(45deg, #ffffff42 0 2px, transparent 2px 6px),
+    #c89678db;
+  transform: rotate(5deg);
+  box-shadow: 0 1px 1px #58382026;
+}
+.pin-grid > :nth-child(3n + 2):before,
+.pin-grid > :nth-child(3n + 2) .polaroid:before {
+  background:
+    radial-gradient(#fff9 1px, transparent 1.3px) 0 0/7px 7px,
+    #99b39be6;
+  transform: rotate(-6deg);
+}
+.pin-grid > :nth-child(3n):before,
+.pin-grid > :nth-child(3n) .polaroid:before {
+  background: #de98a2cc;
+  transform: rotate(2deg);
+}
+.pin-mat .words {
+  padding: 25px 12%;
+  background-image:
+    linear-gradient(115deg, #fff3, transparent),
+    repeating-linear-gradient(transparent 0 24px, #76564113 24px 25px);
+}
+.pin-mat .words span {
+  font: italic clamp(23px, 2.3vw, 36px)/1.22 Georgia;
+}
+.pin-mat .words span:before,
+.pin-mat .words span:after {
+  display: block;
+  color: #9d604a;
+  font: 26px Georgia;
+  content: "✧";
+  margin: 7px auto;
+}
+.pin-mat .words span:after {
+  content: "〰";
+  font-size: 30px;
+}
+.pin-mat .polaroid:not(.words) span {
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+.pin-mat .pin {
+  padding: 0;
+}
+.pin-mat .pin-tools {
+  gap: 3px;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+.pin-mat .pin-tools button {
+  color: var(--letter);
+  background: transparent;
+  padding: 7px 10px;
+  font-weight: 600;
+}
+.pin-mat .pin-tools button:hover {
+  background: #ffffff38;
+}
+.pin-mat .next-step,
+.linked-pin {
+  display: block;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.linked-pin {
+  font-size: 12px;
+}
+.linked-pin b {
+  float: right;
+}
+.linked-pin span {
+  font-size: 15px;
+}
+.linked-pin progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 6px 0;
+}
+.pin-mat .wide :is(svg, .pinned-photo) {
+  aspect-ratio: 2.2;
+}
+.pin-show {
+  margin: auto;
+  width: min(920px, 96vw);
+  max-height: 94dvh;
+  border: 0;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.pin-show::backdrop,
+.pin-edit::backdrop {
+  background: #130e20bd;
+  backdrop-filter: blur(7px);
+}
+.slide-art {
+  margin: 15px 0;
+  display: grid;
+  place-items: center;
+  min-height: 44vh;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.slide-art :is(svg, .pinned-photo) {
+  width: 100%;
+  height: 60dvh;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.slide-art svg {
+  height: auto;
+  max-width: min(100%, 82dvh);
+}
+.slide-art blockquote {
+  font: italic clamp(26px, 4vw, 50px)/1.24 Georgia;
+  max-width: 20em;
+  text-align: center;
+  padding: 32px;
+  overflow-wrap: anywhere;
+}
+.slide-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.slide-nav h2 {
+  font: 24px Georgia;
+}
+.pin-papers {
+  font-size: 13px;
+  gap: 10px;
+}
+.pin-papers button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #70564922;
+}
+.pin-papers [aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pin-edit .pin-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--card);
+  padding: 10px 0;
+  z-index: 1;
+  border-top: 1px solid var(--line);
+}
+.pin-edit .art-options svg {
+  width: 100%;
+  border-radius: 5px;
+}
+@media (max-width: 650px) {
+  .scrapbook.collection-page {
+    padding-top: 14px;
+  }
+  .scrapbook .pin-actions {
+    width: 100%;
+  }
+  .scrapbook .pin-actions button {
+    flex: 1;
+    padding: 10px 6px;
+  }
+  .board-bar > div {
+    width: 100%;
+    justify-content: center;
+    gap: 3px;
+  }
+  .board-bar button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .idea-title {
+    font-size: 15px;
+    gap: 6px;
+    margin: 0;
+  }
+  .pin-mat {
+    padding: 18px 13px;
+    border-radius: 18px;
+  }
+  .pin-mat .pin-grid {
+    gap: 26px 16px;
+  }
+  .pin-mat .polaroid:not(.words) span {
+    font-size: 15px;
+    margin: 9px 0 3px;
+  }
+  .pin-mat .words {
+    padding: 16px 10px;
+  }
+  .pin-mat .words span {
+    font-size: 18px;
+  }
+  .pin-mat .words span:before,
+  .pin-mat .words span:after {
+    font-size: 18px;
+  }
+  .pin-mat .saved .pin-tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    margin-top: 12px;
+  }
+  .pin-mat .pin-tools button {
+    padding: 7px 2px;
+  }
+  .pin-mat .pin-tools button:last-child {
+    grid-area: 1/2;
+  }
+  .pin-mat .pin-grid .polaroid:before {
+    top: -6px;
+    height: 14px;
+  }
+  .pin-mat .samples .polaroid:last-child {
+    grid-column: span 2;
+    width: 70%;
+    margin: auto;
+  }
+  .pin-mat .next-step {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .pin-papers {
+    gap: 7px;
+  }
+  .pin-papers button {
+    width: 23px;
+    height: 23px;
+  }
+}
+/* Share spare room between pins without changing reading or drag order. */
+.pin-mat .saved {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  --space: clamp(24px, 3vw, 46px);
+}
+.pin-mat .saved .pin {
+  flex: 1 1 calc((100% - 2 * var(--space)) / 3 - 1px);
+  max-width: calc((100% - var(--space)) / 2);
+}
+.pin-mat .saved .wide {
+  flex-basis: calc((200% - var(--space)) / 3 - 1px);
+  max-width: 100%;
+}
+.pin-mat .saved .wide:only-child {
+  max-width: 760px;
+}
+@media (max-width: 1040px) {
+  .pin-mat .saved .pin {
+    flex-basis: calc((100% - var(--space)) / 2 - 1px);
+    max-width: 100%;
+  }
+  .pin-mat .saved .wide {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .pin-mat .saved {
+    --space: 16px;
+  }
+  .pin-mat .saved .pin-tools {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pin-mat .saved .pin-tools button {
+    padding: 9px 4px;
+  }
+  .pin-mat .saved .pin:not(.wide) :is(svg, .pinned-photo) {
+    max-height: 190px;
+  }
+  .pin-mat .pin.wide .polaroid {
+    max-width: 96%;
+    margin: auto;
+  }
+}
